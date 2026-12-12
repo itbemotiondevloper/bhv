@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhavna Hemantkumar Vakilna — Writer</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070707'/%3E%3Crect x='3' y='3' width='58' height='58' rx='8' fill='none' stroke='%23c9b99a' stroke-opacity='0.35' stroke-width='1.5'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-style='italic' font-size='38' fill='%23c9b99a'%3EB%3C/text%3E%3C/svg%3E" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070707;
+      --surface: #0f0f0f;
+      --text: #e8e2d9;
+      --muted: #b5aea2;
+      --accent: #c9b99a;
+      --line: rgba(201, 185, 154, 0.15);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+
+    }
+
+
+
+    /* ── Noise Overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.35;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(7, 7, 7, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      mix-blend-mode: normal;
+    }
+
+    nav::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 60px;
+      right: 60px;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      text-decoration: none;
+      opacity: 0;
+      animation: fadeDown 1s 0.2s forwards;
+    }
+
+    .nav-logo img {
+      height: 54px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+      opacity: 0;
+      animation: fadeDown 1s 0.4s forwards;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .lang-toggle {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--accent);
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      cursor: none;
+      transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .lang-toggle:hover {
+      border-color: var(--accent);
+      background: rgba(201, 185, 154, 0.08);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(160px, 22vw, 320px);
+      font-weight: 300;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(201, 185, 154, 0.05);
+      letter-spacing: -0.05em;
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-image-wrap {
+      position: absolute;
+      right: 60px;
+      top: 54%;
+      transform: translateY(-50%);
+      width: min(36vw, 440px);
+      max-height: 70vh;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      opacity: 0;
+      animation: fadeInHeroImg 1.2s 0.9s forwards;
+      pointer-events: none;
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: grayscale(20%) contrast(1.05) brightness(0.85);
+      transition: transform 8s ease;
+    }
+
+    .hero-image-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--bg) 0%, transparent 35%),
+        linear-gradient(0deg, var(--bg) 0%, transparent 30%);
+    }
+
+    .hero-tagline {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 1s 0.6s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 7vw, 110px);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      opacity: 0;
+      animation: fadeUp 1.2s 0.8s forwards;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      margin-top: 32px;
+      max-width: 420px;
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      opacity: 0;
+      animation: fadeUp 1s 1.1s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 56px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      animation: fadeUp 1s 1.3s forwards;
+    }
+
+    .btn-primary {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--accent);
+      padding: 16px 36px;
+      text-decoration: none;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--text);
+      transform: translateX(-101%);
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .btn-primary:hover::before {
+      transform: translateX(0);
+    }
+
+    .btn-primary span {
+      position: relative;
+    }
+
+    .btn-ghost {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.3s ease;
+    }
+
+    .btn-ghost::after {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+      transition: width 0.3s ease;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+    }
+
+    .btn-ghost:hover::after {
+      width: 56px;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeUp 1s 1.6s forwards;
+    }
+
+    .scroll-indicator span {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .scroll-line {
+      width: 48px;
+      height: 1px;
+      background: var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      animation: scrollAnim 2s 2s infinite;
+    }
+
+    /* ── SECTION COMMONS ── */
+    section {
+      padding: 120px 60px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 72px);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      border-top: 1px solid var(--line);
+    }
+
+    .about-visual {
+      position: relative;
+      aspect-ratio: 3/4;
+      max-height: 560px;
+    }
+
+    .about-frame {
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--line);
+    }
+
+    .about-frame-inner {
+      position: absolute;
+      inset: 16px;
+      background: radial-gradient(circle at 50% 45%, rgba(201, 185, 154, 0.06), var(--surface) 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .about-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 1.2s ease, transform 6s ease;
+      filter: grayscale(15%) contrast(1.04) brightness(0.9);
+    }
+
+    .about-slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .monogram-large {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 120px;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(201, 185, 154, 0.18);
+      letter-spacing: -0.04em;
+      user-select: none;
+      animation: monogramBreathe 6s ease-in-out infinite;
+    }
+
+    .about-quote {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 20px 28px;
+      max-width: 260px;
+      animation: floatQuote 5s ease-in-out infinite;
+      transition: border-color 0.4s ease;
+    }
+
+    .about-visual:hover .about-quote {
+      border-color: rgba(201, 185, 154, 0.4);
+    }
+
+    .about-quote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .about-quote cite {
+      display: block;
+      margin-top: 10px;
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-style: normal;
+    }
+
+    .about-content p {
+      font-size: 15px;
+      line-height: 2.0;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      margin-top: 32px;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── WORKS ── */
+    #works {
+      border-top: 1px solid var(--line);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 96px 60px 48px;
+    }
+
+    #works .section-title {
+      font-size: clamp(32px, 4vw, 56px);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      margin-top: 32px;
+    }
+
+    .work-card {
+      background: var(--bg);
+      padding: 28px 28px;
+      transition: background 0.4s ease;
+      cursor: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .work-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .work-card:hover {
+      background: var(--surface);
+    }
+
+    .work-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .work-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      color: var(--accent);
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .work-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .work-genre {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .work-desc {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* ── PROCESS ── */
+    #process {
+      border-top: 1px solid var(--line);
+      padding: 0;
+      height: 360vh;
+      position: relative;
+    }
+
+    .process-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 96px 60px 48px;
+      overflow: hidden;
+    }
+
+    #process .section-title {
+      font-size: clamp(32px, 4vw, 56px);
+    }
+
+    .process-list {
+      margin-top: 32px;
+      counter-reset: step;
+    }
+
+    .process-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 40px;
+      align-items: start;
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      opacity: 0.15;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .process-item.is-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .process-item.is-current .process-num {
+      color: var(--accent);
+    }
+
+    .process-item:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .process-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 44px;
+      font-weight: 300;
+      color: var(--line);
+      line-height: 1;
+      transition: color 0.4s ease;
+    }
+
+    .process-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .process-body p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .contact-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .contact-inner .section-label {
+      justify-content: center;
+    }
+
+    .contact-inner .section-label::before {
+      display: none;
+    }
+
+    .contact-inner p {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--muted);
+      margin-top: 28px;
+      letter-spacing: 0.02em;
+    }
+
+    .contact-email {
+      display: inline-block;
+      margin-top: 48px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 3.5vw, 40px);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 4px;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .contact-email:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .contact-socials {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 56px;
+    }
+
+    .social-link {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .social-link:hover {
+      color: var(--text);
+    }
+
+    /* ── AWARDS & HONOURS ── */
+    #awards {
+      border-top: 1px solid var(--line);
+    }
+
+    .awards-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .awards-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .award-tab {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      cursor: none;
+      transition: all 0.3s ease;
+    }
+
+    .award-tab:hover {
+      color: var(--text);
+      border-color: rgba(201, 185, 154, 0.4);
+    }
+
+    .award-tab.is-active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .awards-panel {
+      display: none;
+      margin-top: 48px;
+    }
+
+    .awards-panel.is-active {
+      display: block;
+    }
+
+    .award-ledger {
+      list-style: none;
+    }
+
+    .award-row {
+      display: grid;
+      grid-template-columns: 56px 1.2fr 1fr;
+      gap: 24px;
+      align-items: baseline;
+      padding: 26px 16px;
+      border-top: 1px solid var(--line);
+      transition: background 0.35s ease, padding-left 0.35s ease;
+    }
+
+    .award-row:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .award-row:hover {
+      background: var(--surface);
+      padding-left: 24px;
+    }
+
+    .award-idx {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .award-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .award-detail {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    /* ── MULTIFACETED JOURNEY ── */
+    #journey {
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .journey-sticky {
+      position: sticky;
+      top: 120px;
+    }
+
+    .journey-lead {
+      margin-top: 24px;
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--muted);
+      max-width: 340px;
+    }
+
+    .journey-stream {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .journey-entry {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 28px;
+      padding: 36px 0;
+      border-top: 1px solid var(--line);
+      transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .journey-entry:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .journey-entry:hover {
+      transform: translateX(8px);
+    }
+
+    .journey-roman {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-style: italic;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .journey-role {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .journey-entry h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 400;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .journey-entry p {
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--muted);
+    }
+
+    /* ── SOCIAL & CULTURAL ── */
+    #social {
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .social-org-card {
+      margin-top: 28px;
+      padding: 24px 28px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      display: inline-block;
+    }
+
+    .social-org-label {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .social-org {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .social-body p {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .social-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .social-pillar {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--line);
+      padding: 8px 16px;
+      background: rgba(201, 185, 154, 0.03);
+    }
+
+    .contact-details {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 40px 60px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInHeroImg {
+      from {
+        opacity: 0;
+        transform: translateY(calc(-50% + 24px));
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(-50%);
+      }
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scrollAnim {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      50% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    @keyframes monogramBreathe {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+
+      50% {
+        transform: scale(1.04);
+        opacity: 1;
+      }
+    }
+
+    @keyframes floatQuote {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    .reveal-delay-5 {
+      transition-delay: 0.5s;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav {
+        padding: 24px 28px;
+      }
+
+      nav::after {
+        left: 28px;
+        right: 28px;
+      }
+
+      section,
+      #hero {
+        padding: 80px 28px;
+      }
+
+      #about {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .about-visual {
+        max-height: 340px;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .awards-grid,
+      #journey,
+      #social {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .award-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 20px 8px;
+      }
+
+      .award-detail {
+        text-align: left;
+      }
+
+      .journey-sticky {
+        position: static;
+      }
+
+      .hero-bg-text,
+      .hero-image-wrap {
+        display: none;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+        padding: 32px 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Cursor -->
+  <div class="cursor" id="cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo" aria-label="Bhavna Hemantkumar Vakilna">
+      <img src="Golden BHV Quill Book Logo without bg.png" alt="BHV" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about" data-i18n="nav.about">About</a></li>
+      <li><a href="#works" data-i18n="nav.works">Works</a></li>
+      <li><a href="#process" data-i18n="nav.process">Process</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="Toggle language">ગુજરાતી</button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-text">BHV</div>
+    <div class="hero-image-wrap">
+      <img src="WhatsApp Image 2026-12-07 at 1.19.16 AM.jpeg" alt="Bhavna Hemantkumar Vakilna" />
+    </div>
+    <h1 class="hero-name" data-i18n-html="hero.name">
+      Bhavna<br><em>Hemantkumar</em><br>Vakilna
+    </h1>
+    <p class="hero-sub" data-i18n="hero.sub">
+      Crafting narratives that linger long after the last word.
+      Stories rooted in the soil of Gujarat, reaching into the universal.
+    </p>
+    <div class="hero-cta">
+      <a href="#works" class="btn-primary"><span data-i18n="hero.cta1">Explore Works</span></a>
+      <a href="#contact" class="btn-ghost" data-i18n="hero.cta2">Get in Touch</a>
+    </div>
+    <div class="scroll-indicator">
+      <span data-i18n="hero.scroll">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-visual reveal">
+      <div class="about-frame">
+        <div class="about-frame-inner">
+          <img class="about-slide is-active" src="WhatsApp Image 2026-12-07 at 1.19.06 AM.jpeg"
+            alt="Bhavna Hemantkumar Vakilna" />
+          <img class="about-slide" src="WhatsApp Image 2026-12-07 at 1.19.06 AM (1).jpeg"
+            alt="Bhavna Hemantkumar Vakilna" />
+          <img class="about-slide" src="WhatsApp Image 2026-12-07 at 1.19.06 AM (2).jpeg"
+            alt="Bhavna Hemantkumar Vakilna" />
+        </div>
+      </div>
+      <div class="about-quote">
+        <p data-i18n="about.quote">"Words are the only architecture that can hold an entire world."</p>
+        <cite data-i18n="about.cite">— Bhavna Hemantkumar Vakilna</cite>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <h2 class="section-title reveal reveal-delay-1" data-i18n-html="about.title">
+        Stories shaped by<br><em>Gujarat's heartbeat</em>
+      </h2>
+      <p class="reveal reveal-delay-2" data-i18n="about.p1">
+        Bhavna Hemantkumar Vakilna is a writer from the vibrant city of Surat, Gujarat —
+        where the Tapti river meets centuries of trade, culture, and memory.
+        Her writing draws from the textures of everyday life, weaving personal truth
+        into stories that feel both intimate and expansive.
+      </p>
+      <p class="reveal reveal-delay-3" data-i18n="about.p2">
+        With a voice that is at once lyrical and precise, Bhavna navigates the space between
+        tradition and modernity, feminine interiority and the vast social world. Her work
+        has been celebrated for its quiet power and emotional depth.
+      </p>
+      <div class="about-stats reveal reveal-delay-4">
+        <div>
+          <div class="stat-num">40+</div>
+          <div class="stat-label" data-i18n="about.stat1">Years Contributing</div>
+        </div>
+        <div>
+          <div class="stat-num">20</div>
+          <div class="stat-label" data-i18n="about.stat2">Published Books</div>
+        </div>
+        <div>
+          <div class="stat-num">3+</div>
+          <div class="stat-label" data-i18n="about.stat3">Published Novels</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works">
+    <h2 class="section-title reveal reveal-delay-1" data-i18n-html="works.title">
+      The stories that<br><em>define her voice</em>
+    </h2>
+
+    <div class="works-grid">
+      <div class="work-card reveal reveal-delay-1">
+        <div class="work-num">001</div>
+        <h3 class="work-title" data-i18n="works.w1.title">Kori Aankho Bhina Haiya</h3>
+        <div class="work-genre" data-i18n="works.w1.genre">Novel · Gujarati</div>
+        <p class="work-desc" data-i18n="works.w1.desc">
+          A novel exploring a distinctive and unconventional subject not previously explored in novel form.
+        </p>
+      </div>
+      <div class="work-card reveal reveal-delay-2">
+        <div class="work-num">002</div>
+        <h3 class="work-title" data-i18n="works.w2.title">Sneh Sarovar Bhina Bhina</h3>
+        <div class="work-genre" data-i18n="works.w2.genre">Novel · Ph.D. Research Subject</div>
+        <p class="work-desc" data-i18n="works.w2.desc">
+          A milestone literary work on which a scholar from Hemchandracharya North Gujarat University, Patan completed
+          Ph.D. research.
+        </p>
+      </div>
+      <div class="work-card reveal reveal-delay-3">
+        <div class="work-num">003</div>
+        <h3 class="work-title" data-i18n="works.w3.title">Agochar Manni Bhitarma</h3>
+        <div class="work-genre" data-i18n="works.w3.genre">Novel · Gujarati</div>
+        <p class="work-desc" data-i18n="works.w3.desc">
+          A widely appreciated novel receiving warm recognition from readers for its emotional depth.
+        </p>
+      </div>
+      <div class="work-card reveal reveal-delay-1">
+        <div class="work-num">004</div>
+        <h3 class="work-title" data-i18n="works.w4.title">Ashwatthama &amp; Bhavar</h3>
+        <div class="work-genre" data-i18n="works.w4.genre">Playwriting · Award-Winning</div>
+        <p class="work-desc" data-i18n="works.w4.desc">
+          Honoured with the Rashtriya Kala Kendra Award for Ashwatthama and the Kala Gurjari Award, Mumbai for Bhavar.
+        </p>
+      </div>
+      <div class="work-card reveal reveal-delay-2">
+        <div class="work-num">005</div>
+        <h3 class="work-title" data-i18n="works.w5.title">Chadiyo &amp; Pinjar</h3>
+        <div class="work-genre" data-i18n="works.w5.genre">Short Stories · Gujarati</div>
+        <p class="work-desc" data-i18n="works.w5.desc">
+          Acclaimed short story works recognised with the Kala Gurjari Award, Delhi Dalit Sahitya Akademi Gold Medal,
+          and Veerangana Savitribai Phule Award.
+        </p>
+      </div>
+      <div class="work-card reveal reveal-delay-3">
+        <div class="work-num">006</div>
+        <h3 class="work-title" data-i18n="works.w6.title">Taras</h3>
+        <div class="work-genre" data-i18n="works.w6.genre">Play · 2024–2025</div>
+        <p class="work-desc" data-i18n="works.w6.desc">
+          Winner of the Vishwakosh Trust One-Act Playwriting Award 2024 and the Dr. Pratap Pandya Playwriting Award
+          2025.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="process-sticky">
+      <h2 class="section-title reveal reveal-delay-1" data-i18n-html="process.title">
+        How the work<br><em>comes to life</em>
+      </h2>
+
+      <div class="process-list">
+        <div class="process-item">
+          <div class="process-num">01</div>
+          <div class="process-body">
+            <h3 data-i18n="process.p1.title">Listening</h3>
+            <p data-i18n="process.p1.desc">Every story begins with listening — to the city, to silences, to the stories
+              people
+              only half-tell. Surat's streets are Bhavna's first notebook.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <div class="process-num">02</div>
+          <div class="process-body">
+            <h3 data-i18n="process.p2.title">Drafting in the Dark</h3>
+            <p data-i18n="process.p2.desc">First drafts are written in the early hours — before the house wakes, before
+              the day
+              makes its claims. This is where the raw voice lives.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <div class="process-num">03</div>
+          <div class="process-body">
+            <h3 data-i18n="process.p3.title">The Long Revision</h3>
+            <p data-i18n="process.p3.desc">Writing is rewriting. Bhavna believes in the patience of the second and third
+              draft —
+              in cutting what is easy and keeping what is true.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <div class="process-num">04</div>
+          <div class="process-body">
+            <h3 data-i18n="process.p4.title">Release</h3>
+            <p data-i18n="process.p4.desc">When a piece is ready, it is released — into a journal, a book, the world.
+              The story becomes the reader's. That is the only ending that matters.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS & HONOURS -->
+  <section id="awards">
+    <div class="awards-header">
+      <h2 class="section-title reveal reveal-delay-1" data-i18n-html="awards.title">
+        Awards &amp;<br><em>Recognitions</em>
+      </h2>
+      <div class="awards-tabs reveal reveal-delay-2" role="tablist">
+        <button class="award-tab is-active" type="button" data-award-tab="major" data-i18n="awards.col1">Major
+          Awards</button>
+        <button class="award-tab" type="button" data-award-tab="other" data-i18n="awards.col2">Other Literary
+          Honours</button>
+      </div>
+    </div>
+
+    <div class="awards-panel is-active" id="awards-major">
+      <ul class="award-ledger">
+        <li class="award-row reveal reveal-delay-1">
+          <span class="award-idx">01</span>
+          <div class="award-name" data-i18n="awards.a1.name">Dr. Pratap Pandya Playwriting Award 2025</div>
+          <div class="award-detail" data-i18n="awards.a1.detail">Amreli District Sahitya Sarjak Parivar — for the play
+            Taras</div>
+        </li>
+        <li class="award-row reveal reveal-delay-2">
+          <span class="award-idx">02</span>
+          <div class="award-name" data-i18n="awards.a2.name">Delhi Dalit Sahitya Akademi Gold Medal &amp; Veerangana
+            Savitribai Phule Award</div>
+          <div class="award-detail" data-i18n="awards.a2.detail">For the short story Pinjar, in recognition of its
+            literary excellence</div>
+        </li>
+        <li class="award-row reveal reveal-delay-3">
+          <span class="award-idx">03</span>
+          <div class="award-name" data-i18n="awards.a3.name">Rashtriya Kala Kendra Award</div>
+          <div class="award-detail" data-i18n="awards.a3.detail">For playwriting — Ashwatthama</div>
+        </li>
+        <li class="award-row reveal reveal-delay-4">
+          <span class="award-idx">04</span>
+          <div class="award-name" data-i18n="awards.a4.name">Kala Gurjari Award, Mumbai</div>
+          <div class="award-detail" data-i18n="awards.a4.detail">For the collection of plays Bhavar &amp; short story
+            collection Chadiyo</div>
+        </li>
+        <li class="award-row reveal reveal-delay-5">
+          <span class="award-idx">05</span>
+          <div class="award-name" data-i18n="awards.a5.name">Smita Parekh Award</div>
+          <div class="award-detail" data-i18n="awards.a5.detail">For the short story Aparichit</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="awards-panel" id="awards-other">
+      <ul class="award-ledger">
+        <li class="award-row">
+          <span class="award-idx">01</span>
+          <div class="award-name" data-i18n="awards.h1.name">Vishwakosh Trust One-Act Playwriting Award 2024</div>
+          <div class="award-detail" data-i18n="awards.h1.detail">For the one-act play Taras</div>
+        </li>
+        <li class="award-row">
+          <span class="award-idx">02</span>
+          <div class="award-name" data-i18n="awards.h2.name">Gujarati Sahitya Parishad Award &amp; Recognition</div>
+          <div class="award-detail" data-i18n="awards.h2.detail">Short stories Comeback and Thapat</div>
+        </li>
+        <li class="award-row">
+          <span class="award-idx">03</span>
+          <div class="award-name" data-i18n="awards.h3.name">Gujarati Sahitya Akademi Recognition</div>
+          <div class="award-detail" data-i18n="awards.h3.detail">For Samayantar</div>
+        </li>
+        <li class="award-row">
+          <span class="award-idx">04</span>
+          <div class="award-name" data-i18n="awards.h4.name">Gujarat Mitra Short Story Award &amp; Hemraj Shah Award
+          </div>
+          <div class="award-detail" data-i18n="awards.h4.detail">For Eno Showank and Memory Loss (Mumbai)</div>
+        </li>
+        <li class="award-row">
+          <span class="award-idx">05</span>
+          <div class="award-name" data-i18n="awards.h5.name">Pragati Mitra Mandal, Mumbai Award</div>
+          <div class="award-detail" data-i18n="awards.h5.detail">For the short story Pinjar</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MULTIFACETED JOURNEY -->
+  <section id="journey">
+    <div class="journey-sticky">
+      <h2 class="section-title reveal reveal-delay-1" data-i18n-html="journey.title">
+        Stage, screen &amp;<br><em>editorial voice</em>
+      </h2>
+      <p class="journey-lead reveal reveal-delay-2" data-i18n="journey.lead">
+        Beyond the written page, her creative voice spans theatre, cinema, and literary curation.
+      </p>
+    </div>
+    <div class="journey-stream">
+      <div class="journey-entry reveal reveal-delay-1">
+        <div class="journey-roman">i.</div>
+        <div>
+          <div class="journey-role" data-i18n="journey.j1.role">Acting Journey</div>
+          <h3 data-i18n="journey.j1.title">Theatrical Beginnings</h3>
+          <p data-i18n="journey.j1.desc">
+            Began her professional journey as an actress, performing in acclaimed theatrical productions
+            and receiving several awards. Notable plays include Rani Chhap No Rupiyo and Alpviram.
+          </p>
+        </div>
+      </div>
+      <div class="journey-entry reveal reveal-delay-2">
+        <div class="journey-roman">ii.</div>
+        <div>
+          <div class="journey-role" data-i18n="journey.j2.role">Editor</div>
+          <h3 data-i18n="journey.j2.title">Chunar Publication</h3>
+          <p data-i18n="journey.j2.desc">
+            As an editor, provided a vital platform to emerging women writers by featuring their
+            short stories in the literary publication Chunar.
+          </p>
+        </div>
+      </div>
+      <div class="journey-entry reveal reveal-delay-3">
+        <div class="journey-roman">iii.</div>
+        <div>
+          <div class="journey-role" data-i18n="journey.j3.role">Short Film Maker</div>
+          <h3 data-i18n="journey.j3.title">Wake Up</h3>
+          <p data-i18n="journey.j3.desc">
+            Written and directed the short film Wake Up, which received international recognition
+            and an award for its compelling storytelling.
+          </p>
+        </div>
+      </div>
+      <div class="journey-entry reveal reveal-delay-4">
+        <div class="journey-roman">iv.</div>
+        <div>
+          <div class="journey-role" data-i18n="journey.j4.role">Lyricist</div>
+          <h3 data-i18n="journey.j4.title">Gujarati Film Chaar</h3>
+          <p data-i18n="journey.j4.desc">
+            Penned two memorable songs featured in the Gujarati film Chaar, bringing poetic
+            lyricism to cinema.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL & CULTURAL -->
+  <section id="social">
+    <div>
+      <h2 class="section-title reveal reveal-delay-1" data-i18n-html="social.title">
+        Social &amp; Cultural<br><em>Contributions</em>
+      </h2>
+      <div class="social-org-card reveal reveal-delay-2">
+        <div class="social-org-label" data-i18n="social.orgLabel">Organisation</div>
+        <div class="social-org">Snehasau Art</div>
+      </div>
+    </div>
+    <div class="social-body reveal reveal-delay-2">
+      <p data-i18n="social.p1">
+        Through her organisation, Snehasau Art, Bhavna is actively involved in conducting children's
+        theatre workshops, promoting holistic child development and working towards women's awareness
+        and empowerment.
+      </p>
+      <p data-i18n="social.p2">
+        Her contributions include writing children's stories, songs and plays, alongside organising
+        creative and educational activities. She remains dedicated to preserving and promoting the
+        Gujarati language and enriching society through literature, theatre, filmmaking, and cultural initiatives.
+      </p>
+      <div class="social-pillars">
+        <span class="social-pillar" data-i18n="social.tag1">Children's Theatre Workshops</span>
+        <span class="social-pillar" data-i18n="social.tag2">Women's Empowerment</span>
+        <span class="social-pillar" data-i18n="social.tag3">Gujarati Language Preservation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <h2 class="section-title reveal reveal-delay-1" data-i18n-html="contact.title">
+        Let's begin<br><em>a conversation</em>
+      </h2>
+      <p class="reveal reveal-delay-2" data-i18n="contact.desc">
+        Whether you're a reader, a publisher, or someone who simply wants to talk about stories —
+        Bhavna is always glad to hear from you. Words welcome words.
+      </p>
+      <a href="mailto:snehalvakilnain@gmail.com" class="contact-email reveal reveal-delay-3">
+        snehalvakilnain@gmail.com
+      </a>
+      <div class="contact-details reveal reveal-delay-4">
+        <span>+91 9426807989 / +91 9898133034</span>
+        <span data-i18n="contact.address">8, Thakor Dwar Society, Ghod Dod Main Road, Beside Malabar Jewellers, Surat,
+          Gujarat</span>
+      </div>
+      <div class="contact-socials reveal reveal-delay-4">
+        <a href="#" class="social-link">Instagram</a>
+        <a href="#" class="social-link">Goodreads</a>
+        <a href="#" class="social-link">LinkedIn</a>
+        <a href="#" class="social-link">Twitter / X</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p data-i18n="footer.copy">© 2026 Bhavna Hemantkumar Vakilna. All rights reserved.</p>
+    <p data-i18n="footer.loc">Surat, Gujarat, India</p>
+  </footer>
+
+  <script>
+    // ── Cursor
+    const cursor = document.getElementById('cursor');
+    const dot = cursor.querySelector('.cursor-dot');
+    const ring = cursor.querySelector('.cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animCursor() {
+      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animCursor);
+    }
+    animCursor();
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        ring.style.width = '48px'; ring.style.height = '48px';
+        ring.style.borderColor = 'rgba(201,185,154,0.7)';
+      });
+      el.addEventListener('mouseleave', () => {
+        ring.style.width = '32px'; ring.style.height = '32px';
+        ring.style.borderColor = 'rgba(201,185,154,0.4)';
+      });
+    });
+
+    // ── Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ── Smooth nav scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+
+    // ── Process scroll-locked step reveal
+    const processSection = document.getElementById('process');
+    const processItems = document.querySelectorAll('#process .process-item');
+
+    function updateProcessSteps() {
+      if (!processSection || !processItems.length) return;
+      const rect = processSection.getBoundingClientRect();
+      const scrollable = processSection.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+
+      const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
+      const count = processItems.length;
+      const activeIndex = Math.min(Math.floor(progress * count), count - 1);
+
+      processItems.forEach((item, idx) => {
+        item.classList.toggle('is-active', idx <= activeIndex);
+        item.classList.toggle('is-current', idx === activeIndex);
+      });
+    }
+
+    window.addEventListener('scroll', updateProcessSteps, { passive: true });
+    window.addEventListener('resize', updateProcessSteps);
+    updateProcessSteps();
+
+    // ── About stats count-up
+    const statsContainer = document.querySelector('.about-stats');
+    if (statsContainer) {
+      let counted = false;
+      const statsObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !counted) {
+            counted = true;
+            statsContainer.querySelectorAll('.stat-num').forEach(el => {
+              const raw = el.textContent.trim();
+              const match = raw.match(/^(\d+)(.*)$/);
+              if (!match) return;
+              const target = parseInt(match[1], 10);
+              const suffix = match[2];
+              const duration = 1200;
+              const start = performance.now();
+              function tick(now) {
+                const t = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - t, 3);
+                el.textContent = Math.round(target * eased) + suffix;
+                if (t < 1) requestAnimationFrame(tick);
+              }
+              requestAnimationFrame(tick);
+            });
+          }
+        });
+      }, { threshold: 0.4 });
+      statsObserver.observe(statsContainer);
+    }
+
+    // ── About image crossfade
+    const aboutSlides = document.querySelectorAll('.about-slide');
+    if (aboutSlides.length > 1) {
+      let currentSlide = 0;
+      setInterval(() => {
+        aboutSlides[currentSlide].classList.remove('is-active');
+        currentSlide = (currentSlide + 1) % aboutSlides.length;
+        aboutSlides[currentSlide].classList.add('is-active');
+      }, 4500);
+    }
+
+    // ── Language Toggle (EN / ગુજરાતી)
+    const i18n = {
+      en: {
+        'nav.about': 'About',
+        'nav.works': 'Works',
+        'nav.process': 'Process',
+        'nav.contact': 'Contact',
+        'hero.name': 'Bhavna<br><em>Hemantkumar</em><br>Vakilna',
+        'hero.sub': 'Crafting narratives that linger long after the last word. Stories rooted in the soil of Gujarat, reaching into the universal.',
+        'hero.cta1': 'Explore Works',
+        'hero.cta2': 'Get in Touch',
+        'hero.scroll': 'Scroll',
+        'about.quote': '"Words are the only architecture that can hold an entire world."',
+        'about.cite': '— Bhavna Hemantkumar Vakilna',
+        'about.title': "Stories shaped by<br><em>Gujarat's heartbeat</em>",
+        'about.p1': 'Bhavna Hemantkumar Vakilna is a writer from the vibrant city of Surat, Gujarat — where the Tapti river meets centuries of trade, culture, and memory. Her writing draws from the textures of everyday life, weaving personal truth into stories that feel both intimate and expansive.',
+        'about.p2': 'With a voice that is at once lyrical and precise, Bhavna navigates the space between tradition and modernity, feminine interiority and the vast social world. Her work has been celebrated for its quiet power and emotional depth.',
+        'about.stat1': 'Years Contributing',
+        'about.stat2': 'Published Books',
+        'about.stat3': 'Published Novels',
+        'works.title': 'The stories that<br><em>define her voice</em>',
+        'works.w1.title': 'Kori Aankho Bhina Haiya',
+        'works.w1.genre': 'Novel · Gujarati',
+        'works.w1.desc': 'A novel exploring a distinctive and unconventional subject not previously explored in novel form.',
+        'works.w2.title': 'Sneh Sarovar Bhina Bhina',
+        'works.w2.genre': 'Novel · Ph.D. Research Subject',
+        'works.w2.desc': 'A milestone literary work on which a scholar from Hemchandracharya North Gujarat University, Patan completed Ph.D. research.',
+        'works.w3.title': 'Agochar Manni Bhitarma',
+        'works.w3.genre': 'Novel · Gujarati',
+        'works.w3.desc': 'A widely appreciated novel receiving warm recognition from readers for its emotional depth.',
+        'works.w4.title': 'Ashwatthama & Bhavar',
+        'works.w4.genre': 'Playwriting · Award-Winning',
+        'works.w4.desc': 'Honoured with the Rashtriya Kala Kendra Award for Ashwatthama and the Kala Gurjari Award, Mumbai for Bhavar.',
+        'works.w5.title': 'Chadiyo & Pinjar',
+        'works.w5.genre': 'Short Stories · Gujarati',
+        'works.w5.desc': 'Acclaimed short story works recognised with the Kala Gurjari Award, Delhi Dalit Sahitya Akademi Gold Medal, and Veerangana Savitribai Phule Award.',
+        'works.w6.title': 'Taras',
+        'works.w6.genre': 'Play · 2024–2025',
+        'works.w6.desc': 'Winner of the Vishwakosh Trust One-Act Playwriting Award 2024 and the Dr. Pratap Pandya Playwriting Award 2025.',
+        'awards.title': 'Awards &<br><em>Recognitions</em>',
+        'awards.col1': 'Major Awards',
+        'awards.col2': 'Other Literary Honours',
+        'awards.a1.name': 'Dr. Pratap Pandya Playwriting Award 2025',
+        'awards.a1.detail': 'Amreli District Sahitya Sarjak Parivar — for the play Taras',
+        'awards.a2.name': 'Delhi Dalit Sahitya Akademi Gold Medal & Veerangana Savitribai Phule Award',
+        'awards.a2.detail': 'For the short story Pinjar, in recognition of its literary excellence',
+        'awards.a3.name': 'Rashtriya Kala Kendra Award',
+        'awards.a3.detail': 'For playwriting — Ashwatthama',
+        'awards.a4.name': 'Kala Gurjari Award, Mumbai',
+        'awards.a4.detail': 'For the collection of plays Bhavar & short story collection Chadiyo',
+        'awards.a5.name': 'Smita Parekh Award',
+        'awards.a5.detail': 'For the short story Aparichit',
+        'awards.h1.name': 'Vishwakosh Trust One-Act Playwriting Award 2024',
+        'awards.h1.detail': 'For the one-act play Taras',
+        'awards.h2.name': 'Gujarati Sahitya Parishad Award & Recognition',
+        'awards.h2.detail': 'Short stories Comeback and Thapat',
+        'awards.h3.name': 'Gujarati Sahitya Akademi Recognition',
+        'awards.h3.detail': 'For Samayantar',
+        'awards.h4.name': 'Gujarat Mitra Short Story Award & Hemraj Shah Award',
+        'awards.h4.detail': 'For Eno Showank and Memory Loss (Mumbai)',
+        'awards.h5.name': 'Pragati Mitra Mandal, Mumbai Award',
+        'awards.h5.detail': 'For the short story Pinjar',
+        'journey.title': 'Stage, screen &<br><em>editorial voice</em>',
+        'journey.lead': 'Beyond the written page, her creative voice spans theatre, cinema, and literary curation.',
+        'journey.j1.role': 'Acting Journey',
+        'journey.j1.title': 'Theatrical Beginnings',
+        'journey.j1.desc': 'Began her professional journey as an actress, performing in acclaimed theatrical productions and receiving several awards. Notable plays include Rani Chhap No Rupiyo and Alpviram.',
+        'journey.j2.role': 'Editor',
+        'journey.j2.title': 'Chunar Publication',
+        'journey.j2.desc': 'As an editor, provided a vital platform to emerging women writers by featuring their short stories in the literary publication Chunar.',
+        'journey.j3.role': 'Short Film Maker',
+        'journey.j3.title': 'Wake Up',
+        'journey.j3.desc': 'Written and directed the short film Wake Up, which received international recognition and an award for its compelling storytelling.',
+        'journey.j4.role': 'Lyricist',
+        'journey.j4.title': 'Gujarati Film Chaar',
+        'journey.j4.desc': 'Penned two memorable songs featured in the Gujarati film Chaar, bringing poetic lyricism to cinema.',
+        'social.title': 'Social & Cultural<br><em>Contributions</em>',
+        'social.orgLabel': 'Organisation',
+        'social.tag1': "Children's Theatre Workshops",
+        'social.tag2': "Women's Empowerment",
+        'social.tag3': 'Gujarati Language Preservation',
+        'social.p1': "Through her organisation, Snehasau Art, Bhavna is actively involved in conducting children's theatre workshops, promoting holistic child development and working towards women's awareness and empowerment.",
+        'social.p2': "Her contributions include writing children's stories, songs and plays, alongside organising creative and educational activities. She remains dedicated to preserving and promoting the Gujarati language and enriching society through literature, theatre, filmmaking, and cultural initiatives.",
+        'contact.address': '8, Thakor Dwar Society, Ghod Dod Main Road, Beside Malabar Jewellers, Surat, Gujarat',
+        'process.title': 'How the work<br><em>comes to life</em>',
+        'process.p1.title': 'Listening',
+        'process.p1.desc': "Every story begins with listening — to the city, to silences, to the stories people only half-tell. Surat's streets are Bhavna's first notebook.",
+        'process.p2.title': 'Drafting in the Dark',
+        'process.p2.desc': 'First drafts are written in the early hours — before the house wakes, before the day makes its claims. This is where the raw voice lives.',
+        'process.p3.title': 'The Long Revision',
+        'process.p3.desc': 'Writing is rewriting. Bhavna believes in the patience of the second and third draft — in cutting what is easy and keeping what is true.',
+        'process.p4.title': 'Release',
+        'process.p4.desc': "When a piece is ready, it is released — into a journal, a book, the world. The story becomes the reader's. That is the only ending that matters.",
+        'contact.title': "Let's begin<br><em>a conversation</em>",
+        'contact.desc': "Whether you're a reader, a publisher, or someone who simply wants to talk about stories — Bhavna is always glad to hear from you. Words welcome words.",
+        'footer.copy': '© 2026 Bhavna Hemantkumar Vakilna. All rights reserved.',
+        'footer.loc': 'Surat, Gujarat, India'
+      },
+      gu: {
+        'nav.about': 'પરિચય',
+        'nav.works': 'કૃતિઓ',
+        'nav.process': 'પ્રક્રિયા',
+        'nav.contact': 'સંપર્ક',
+        'hero.name': 'ભાવના<br><em>હેમંતકુમાર</em><br>વકીલના',
+        'hero.sub': 'એવી કથાઓનું સર્જન જે અંતિમ શબ્દ પછી પણ મનમાં ગુંજતી રહે. ગુજરાતની માટીમાં જડાયેલી અને વિશ્વવ્યાપી સંવેદનાઓ સુધી પહોંચતી વાર્તાઓ.',
+        'hero.cta1': 'કૃતિઓ જુઓ',
+        'hero.cta2': 'સંપર્ક કરો',
+        'hero.scroll': 'નીચે સ્ક્રોલ કરો',
+        'about.quote': '"શબ્દો જ એકમાત્ર એવું સ્થાપત્ય છે જે સમગ્ર વિશ્વને સમાવી શકે છે."',
+        'about.cite': '— ભાવના હેમંતકુમાર વકીલના',
+        'about.title': 'ગુજરાતના ધબકારથી<br><em>ઘડાયેલી કથાઓ</em>',
+        'about.p1': 'ભાવના હેમંતકુમાર વકીલના સુરત, ગુજરાતનાં એક સંવેદનશીલ લેખિકા છે — જ્યાં તાપી નદી સદીઓના વેપાર, સંસ્કૃતિ અને સ્મૃતિઓને મળે છે. તેમનું લેખન રોજિંદા જીવનના તાણાવાણામાંથી પ્રેરણા લઈને વ્યક્તિગત સત્યને એવી વાર્તાઓમાં વણે છે જે અત્યંત આત્મીય અને વિશાળ લાગે છે.',
+        'about.p2': 'કાવ્યાત્મક છતાં સચોટ શૈલી સાથે, ભાવના પરંપરા અને આધુનિકતા, સ્ત્રી-સંવેદના અને વિશાળ સામાજિક જગત વચ્ચે સેતુ રચે છે. તેમની કૃતિઓ શાંત શક્તિ અને ભાવનાત્મક ઊંડાણ માટે જાણીતી છે.',
+        'about.stat1': 'યોગદાન વર્ષો',
+        'about.stat2': 'પ્રકાશિત પુસ્તકો',
+        'about.stat3': 'પ્રકાશિત નવલકથાઓ',
+        'works.title': 'એ કથાઓ જે<br><em>તેમના અવાજને ઓળખ આપે છે</em>',
+        'works.w1.title': 'કોરી આંખો ભીના હૈયા',
+        'works.w1.genre': 'નવલકથા · ગુજરાતી',
+        'works.w1.desc': 'એક વિશિષ્ટ અને અનોખા વિષય પર આધારિત નવલકથા, જે અગાઉ નવલકથા સ્વરૂપે ભાગ્યે જ ખેડાયો છે.',
+        'works.w2.title': 'સ્નેહ સરોવર ભીના ભીના',
+        'works.w2.genre': 'નવલકથા · પીએચ.ડી. સંશોધન વિષય',
+        'works.w2.desc': 'હેમચંદ્રાચાર્ય ઉત્તર ગુજરાત યુનિવર્સિટી, પાટણના એક વિદ્યાર્થીએ આ નવલકથા પર પીએચ.ડી. સંશોધન પૂર્ણ કર્યું છે.',
+        'works.w3.title': 'અગોચર મનની ભીતરમાં',
+        'works.w3.genre': 'નવલકથા · ગુજરાતી',
+        'works.w3.desc': 'વાચકો તરફથી ઊંડો પ્રતિસાદ અને પ્રશંસા મેળવી રહેલી સંવેદનશીલ નવલકથા.',
+        'works.w4.title': 'અશ્વત્થામા અને ભવર',
+        'works.w4.genre': 'નાટ્યલેખન · પુરસ્કૃત',
+        'works.w4.desc': 'અશ્વત્થામા માટે રાષ્ટ્રીય કલા કેન્દ્ર પુરસ્કાર અને ભવર માટે કલા ગુર્જરી પુરસ્કાર, મુંબઈથી સન્માનિત.',
+        'works.w5.title': 'ચડિયો અને પિંજર',
+        'works.w5.genre': 'ટૂંકી વાર્તાઓ · ગુજરાતી',
+        'works.w5.desc': 'કલા ગુર્જરી પુરસ્કાર, દિલ્હી દલિત સાહિત્ય અકાદમી સુવર્ણ ચંદ્રક અને વીરાંગના સાવિત્રીબાઈ ફુલે પુરસ્કારથી સન્માનિત.',
+        'works.w6.title': 'તરસ',
+        'works.w6.genre': 'નાટક · ૨૦૨૪–૨૦૨૫',
+        'works.w6.desc': 'વિશ્વકોશ ટ્રસ્ટ એકાંકી નાટ્યલેખન પુરસ્કાર ૨૦૨૪ અને ડૉ. પ્રતાપ પંડ્યા નાટ્યલેખન પુરસ્કાર ૨૦૨૫ વિજેતા.',
+        'awards.title': 'પુરસ્કારો અને<br><em>સન્માન</em>',
+        'awards.col1': 'મુખ્ય પુરસ્કારો',
+        'awards.col2': 'અન્ય સાહિત્યિક સન્માન',
+        'awards.a1.name': 'ડૉ. પ્રતાપ પંડ્યા નાટ્યલેખન પુરસ્કાર ૨૦૨૫',
+        'awards.a1.detail': 'અમરેલી જિલ્લા સાહિત્ય સર્જક પરિવાર — નાટક તરસ માટે',
+        'awards.a2.name': 'દિલ્હી દલિત સાહિત્ય અકાદમી સુવર્ણ ચંદ્રક અને વીરાંગના સાવિત્રીબાઈ ફુલે પુરસ્કાર',
+        'awards.a2.detail': 'ટૂંકી વાર્તા પિંજરની સાહિત્યિક શ્રેષ્ઠતા માટે',
+        'awards.a3.name': 'રાષ્ટ્રીય કલા કેન્દ્ર પુરસ્કાર',
+        'awards.a3.detail': 'નાટ્યલેખન — અશ્વત્થામા માટે',
+        'awards.a4.name': 'કલા ગુર્જરી પુરસ્કાર, મુંબઈ',
+        'awards.a4.detail': 'નાટ્યસંગ્રહ ભવર અને વાર્તાસંગ્રહ ચડિયો માટે',
+        'awards.a5.name': 'સ્મિતા પારેખ પુરસ્કાર',
+        'awards.a5.detail': 'ટૂંકી વાર્તા અપરિચિત માટે',
+        'awards.h1.name': 'વિશ્વકોશ ટ્રસ્ટ એકાંકી નાટ્યલેખન પુરસ્કાર ૨૦૨૪',
+        'awards.h1.detail': 'એકાંકી નાટક તરસ માટે',
+        'awards.h2.name': 'ગુજરાતી સાહિત્ય પરિષદ પુરસ્કાર અને સન્માન',
+        'awards.h2.detail': 'ટૂંકી વાર્તા કમબેક અને થપાટ માટે',
+        'awards.h3.name': 'ગુજરાતી સાહિત્ય અકાદમી સન્માન',
+        'awards.h3.detail': 'સમયાંતર માટે',
+        'awards.h4.name': 'ગુજરાત મિત્ર ટૂંકી વાર્તા પુરસ્કાર અને હેમરાજ શાહ પુરસ્કાર',
+        'awards.h4.detail': 'એનો શોવાંક અને મેમરી લોસ (મુંબઈ) માટે',
+        'awards.h5.name': 'પ્રગતિ મિત્ર મંડળ, મુંબઈ પુરસ્કાર',
+        'awards.h5.detail': 'ટૂંકી વાર્તા પિંજર માટે',
+        'journey.title': 'રંગમંચ, પડદો અને<br><em>સંપાદકીય અવાજ</em>',
+        'journey.lead': 'લેખન ઉપરાંત તેમનો સર્જનાત્મક અવાજ રંગમંચ, સિનેમા અને સાહિત્ય સંપાદનમાં પણ ગુંજે છે.',
+        'journey.j1.role': 'અભિનય યાત્રા',
+        'journey.j1.title': 'રંગમંચની શરૂઆત',
+        'journey.j1.desc': 'અભિનેત્રી તરીકે વ્યાવસાયિક સફરની શરૂઆત કરી અને અનેક નાટકોમાં અભિનય બદલ પુરસ્કારો મેળવ્યા. જાણીતા નાટકોમાં રાણી છાપ નો રૂપિયો અને અલ્પવિરામ સામેલ છે.',
+        'journey.j2.role': 'સંપાદક',
+        'journey.j2.title': 'ચુનર પ્રકાશન',
+        'journey.j2.desc': 'સંપાદક તરીકે સાહિત્યિક પ્રકાશન ચુનરમાં નવોદિત મહિલા લેખિકાઓની ટૂંકી વાર્તાઓને સ્થાન આપીને તેમને મંચ પૂરું પાડ્યું.',
+        'journey.j3.role': 'શોર્ટ ફિલ્મ નિર્માતા',
+        'journey.j3.title': 'વેક અપ (Wake Up)',
+        'journey.j3.desc': 'તેમના દ્વારા લખાયેલી અને દિગ્દર્શિત શોર્ટ ફિલ્મ વેક અપને આંતરરાષ્ટ્રીય સ્તરે માન્યતા અને પુરસ્કાર પ્રાપ્ત થયો છે.',
+        'journey.j4.role': 'ગીતકાર',
+        'journey.j4.title': 'ગુજરાતી ફિલ્મ ચાર',
+        'journey.j4.desc': 'ગુજરાતી ફિલ્મ ચાર માટે બે ગીતો લખ્યા, જેણે સિનેમામાં કાવ્યાત્મક સંવેદના ઉમેરી.',
+        'social.title': 'સામાજિક અને સાંસ્કૃતિક<br><em>યોગદાન</em>',
+        'social.orgLabel': 'સંસ્થા',
+        'social.tag1': 'બાળ નાટ્ય કાર્યશાળાઓ',
+        'social.tag2': 'મહિલા સશક્તિકરણ',
+        'social.tag3': 'ગુજરાતી ભાષા સંવર્ધન',
+        'social.p1': 'તેમની સંસ્થા સ્નેહસૌ આર્ટ દ્વારા ભાવના બાળકો માટે નાટ્ય કાર્યશાળાઓનું આયોજન કરે છે, બાળકોના સર્વાંગી વિકાસને પ્રોત્સાહન આપે છે અને મહિલા જાગૃતિ તથા સશક્તિકરણ માટે કાર્ય કરે છે.',
+        'social.p2': 'તેમના યોગદાનમાં બાળવાર્તાઓ, ગીતો અને નાટકો લખવા ઉપરાંત વિવિધ સર્જનાત્મક અને શૈક્ષણિક પ્રવૃત્તિઓનો સમાવેશ થાય છે. તેઓ ગુજરાતી ભાષાના સંવર્ધન અને સમાજની સમૃદ્ધિ માટે સતત કાર્યરત છે.',
+        'contact.address': '૮, ઠાકોર દ્વાર સોસાયટી, ઘોડ દોડ મેઈન રોડ, મલબાર જ્વેલર્સની બાજુમાં, સુરત, ગુજરાત',
+        'process.title': 'સર્જન કેવી રીતે<br><em>જીવંત બને છે</em>',
+        'process.p1.title': 'સાંભળવું',
+        'process.p1.desc': 'દરેક વાર્તા સાંભળવાથી શરૂ થાય છે — શહેરને, મૌનને અને લોકોની અધૂરી કહેવાયેલી વાતોને. સુરતની ગલીઓ ભાવનાની પહેલી નોટબુક છે.',
+        'process.p2.title': 'પ્રભાતનું લેખન',
+        'process.p2.desc': 'પ્રથમ મુસદ્દો વહેલી સવારે લખાય છે — ઘર જાગે તે પહેલાં, દિવસની દોડધામ શરૂ થાય તે પહેલાં. અહીં જ મૂળ અવાજ જીવે છે.',
+        'process.p3.title': 'લાંબું સંશોધન',
+        'process.p3.desc': 'લેખન એટલે પુનઃલેખન. ભાવના બીજા અને ત્રીજા મુસદ્દાની ધીરજમાં માને છે — જે સરળ છે તે કાપીને જે સત્ય છે તે જાળવી રાખવું.',
+        'process.p4.title': 'પ્રકાશન',
+        'process.p4.desc': 'જ્યારે કૃતિ તૈયાર થાય છે, ત્યારે તે વાચકો સમક્ષ મૂકાય છે — સામયિકમાં, પુસ્તકમાં, વિશ્વમાં. વાર્તા વાચકની બની જાય છે.',
+        'contact.title': 'ચાલો શરૂ કરીએ<br><em>એક સંવાદ</em>',
+        'contact.desc': 'તમે વાચક હોવ, પ્રકાશક હોવ કે માત્ર વાર્તાઓ વિશે વાત કરવા માંગતા હોવ — ભાવના હંમેશા તમારી વાત સાંભળવા આતુર છે.',
+        'footer.copy': '© 2026 ભાવના હેમંતકુમાર વકીલના. સર્વ હક અનામત.',
+        'footer.loc': 'સુરત, ગુજરાત, ભારત'
+      }
+    };
+
+    const langToggle = document.getElementById('langToggle');
+    let currentLang = localStorage.getItem('bhv_lang') || 'en';
+
+    function applyLanguage(lang) {
+      const dict = i18n[lang] || i18n.en;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      if (langToggle) {
+        langToggle.textContent = lang === 'en' ? 'ગુજરાતી' : 'English';
+      }
+      localStorage.setItem('bhv_lang', lang);
+    }
+
+    if (langToggle) {
+      langToggle.addEventListener('click', () => {
+        currentLang = currentLang === 'en' ? 'gu' : 'en';
+        applyLanguage(currentLang);
+      });
+    }
+    if (currentLang !== 'en') applyLanguage(currentLang);
+
+    // ── Awards tabs
+    document.querySelectorAll('.award-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-award-tab');
+        document.querySelectorAll('.award-tab').forEach(t => t.classList.remove('is-active'));
+        document.querySelectorAll('.awards-panel').forEach(p => p.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        const panel = document.getElementById('awards-' + target);
+        if (panel) panel.classList.add('is-active');
+      });
+    });
+  </script>
+</body>
+
+</html>
