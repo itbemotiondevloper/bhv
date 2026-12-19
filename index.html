@@ -131,8 +131,9 @@
       font-size: 10px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      padding: 6px 12px;
-      cursor: none;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
       transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
     }
 
@@ -144,12 +145,18 @@
     /* ── HERO ── */
     #hero {
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 0 60px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+      padding: 100px 60px 60px;
       position: relative;
       overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
     }
 
     .hero-bg-text {
@@ -169,34 +176,49 @@
     }
 
     .hero-image-wrap {
-      position: absolute;
-      right: 60px;
-      top: 54%;
-      transform: translateY(-50%);
-      width: min(36vw, 440px);
-      max-height: 70vh;
-      overflow: hidden;
+      position: relative;
+      justify-self: center;
+      width: 100%;
+      max-width: 460px;
+      height: 68vh;
+      padding: 14px;
       border: 1px solid var(--line);
+      background: rgba(15, 15, 15, 0.6);
+      overflow: hidden;
       opacity: 0;
-      animation: fadeInHeroImg 1.2s 0.9s forwards;
+      animation: fadeUp 1.2s 0.9s forwards;
+    }
+
+    .hero-image-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(201, 185, 154, 0.12);
       pointer-events: none;
+      z-index: 2;
     }
 
     .hero-image-wrap img {
       width: 100%;
-      height: auto;
+      height: 100%;
       display: block;
-      object-fit: contain;
-      filter: grayscale(20%) contrast(1.05) brightness(0.85);
-      transition: transform 8s ease;
+      object-fit: cover;
+      object-position: top center;
+      filter: grayscale(15%) contrast(1.05) brightness(0.9);
+      transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1), filter 0.6s ease;
+    }
+
+    .hero-image-wrap:hover img {
+      transform: scale(1.02);
+      filter: grayscale(0%) contrast(1.05) brightness(0.95);
     }
 
     .hero-image-wrap::after {
       content: '';
       position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, var(--bg) 0%, transparent 35%),
-        linear-gradient(0deg, var(--bg) 0%, transparent 30%);
+      inset: 14px;
+      background: linear-gradient(180deg, transparent 60%, rgba(7, 7, 7, 0.45) 100%);
+      pointer-events: none;
     }
 
     .hero-tagline {
@@ -251,6 +273,7 @@
       color: var(--bg);
       background: var(--accent);
       padding: 16px 36px;
+      border-radius: 999px;
       text-decoration: none;
       transition: all 0.4s ease;
       position: relative;
@@ -339,6 +362,7 @@
     /* ── SECTION COMMONS ── */
     section {
       padding: 120px 60px;
+      scroll-margin-top: 84px;
     }
 
     .section-label {
@@ -747,8 +771,9 @@
       font-size: 11px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      padding: 10px 20px;
-      cursor: none;
+      padding: 10px 22px;
+      border-radius: 999px;
+      cursor: pointer;
       transition: all 0.3s ease;
     }
 
@@ -772,49 +797,98 @@
       display: block;
     }
 
+    .award-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 48px;
+      align-items: stretch;
+    }
+
+    .award-spotlight {
+      position: relative;
+      padding: 48px 40px;
+      border: 1px solid var(--line);
+      background: radial-gradient(circle at 20% 20%, rgba(201, 185, 154, 0.08), var(--surface) 70%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 320px;
+    }
+
+    .award-spotlight-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .award-spotlight-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--text);
+      margin: 20px 0 16px;
+    }
+
+    .award-spotlight-detail {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--muted);
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
     .award-ledger {
       list-style: none;
+      display: flex;
+      flex-direction: column;
     }
 
     .award-row {
-      display: grid;
-      grid-template-columns: 56px 1.2fr 1fr;
-      gap: 24px;
+      display: flex;
       align-items: baseline;
-      padding: 26px 16px;
+      gap: 20px;
+      padding: 20px 16px;
       border-top: 1px solid var(--line);
-      transition: background 0.35s ease, padding-left 0.35s ease;
+      cursor: pointer;
+      transition: background 0.3s ease, padding-left 0.3s ease;
     }
 
     .award-row:last-child {
       border-bottom: 1px solid var(--line);
     }
 
-    .award-row:hover {
-      background: var(--surface);
+    .award-row:hover,
+    .award-row.is-selected {
+      background: rgba(201, 185, 154, 0.05);
       padding-left: 24px;
+    }
+
+    .award-row.is-selected .award-name {
+      color: var(--accent);
     }
 
     .award-idx {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 15px;
+      font-size: 14px;
       font-style: italic;
       color: var(--accent);
+      flex-shrink: 0;
     }
 
     .award-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 400;
       color: var(--text);
       line-height: 1.3;
+      transition: color 0.3s ease;
     }
 
     .award-detail {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-      text-align: right;
+      display: none;
     }
 
     /* ── MULTIFACETED JOURNEY ── */
@@ -943,7 +1017,8 @@
       text-transform: uppercase;
       color: var(--accent);
       border: 1px solid var(--line);
-      padding: 8px 16px;
+      padding: 8px 18px;
+      border-radius: 999px;
       background: rgba(201, 185, 154, 0.03);
     }
 
@@ -1083,6 +1158,14 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
+      .cursor {
+        display: none;
+      }
+
+      body {
+        cursor: auto;
+      }
+
       nav {
         padding: 24px 28px;
       }
@@ -1111,6 +1194,7 @@
       }
 
       .awards-grid,
+      .award-showcase,
       #journey,
       #social {
         grid-template-columns: 1fr;
@@ -1162,6 +1246,7 @@
     <ul class="nav-links">
       <li><a href="#about" data-i18n="nav.about">About</a></li>
       <li><a href="#works" data-i18n="nav.works">Works</a></li>
+      <li><a href="#awards" data-i18n="nav.awards">Awards</a></li>
       <li><a href="#process" data-i18n="nav.process">Process</a></li>
       <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
@@ -1171,19 +1256,21 @@
   <!-- HERO -->
   <section id="hero">
     <div class="hero-bg-text">BHV</div>
+    <div class="hero-content">
+      <h1 class="hero-name" data-i18n-html="hero.name">
+        Bhavna<br><em>Hemantkumar</em><br>Vakilna
+      </h1>
+      <p class="hero-sub" data-i18n="hero.sub">
+        Crafting narratives that linger long after the last word.
+        Stories rooted in the soil of Gujarat, reaching into the universal.
+      </p>
+      <div class="hero-cta">
+        <a href="#works" class="btn-primary"><span data-i18n="hero.cta1">Explore Works</span></a>
+        <a href="#contact" class="btn-ghost" data-i18n="hero.cta2">Get in Touch</a>
+      </div>
+    </div>
     <div class="hero-image-wrap">
       <img src="WhatsApp Image 2026-12-07 at 1.19.16 AM.jpeg" alt="Bhavna Hemantkumar Vakilna" />
-    </div>
-    <h1 class="hero-name" data-i18n-html="hero.name">
-      Bhavna<br><em>Hemantkumar</em><br>Vakilna
-    </h1>
-    <p class="hero-sub" data-i18n="hero.sub">
-      Crafting narratives that linger long after the last word.
-      Stories rooted in the soil of Gujarat, reaching into the universal.
-    </p>
-    <div class="hero-cta">
-      <a href="#works" class="btn-primary"><span data-i18n="hero.cta1">Explore Works</span></a>
-      <a href="#contact" class="btn-ghost" data-i18n="hero.cta2">Get in Touch</a>
     </div>
     <div class="scroll-indicator">
       <span data-i18n="hero.scroll">Scroll</span>
@@ -1365,8 +1452,14 @@
     </div>
 
     <div class="awards-panel is-active" id="awards-major">
-      <ul class="award-ledger">
-        <li class="award-row reveal reveal-delay-1">
+      <div class="award-showcase">
+        <div class="award-spotlight">
+          <div class="award-spotlight-mark">✦ &nbsp; 01</div>
+          <h3 class="award-spotlight-title">Dr. Pratap Pandya Playwriting Award 2025</h3>
+          <p class="award-spotlight-detail">Amreli District Sahitya Sarjak Parivar — for the play Taras</p>
+        </div>
+        <ul class="award-ledger">
+          <li class="award-row is-selected reveal reveal-delay-1">
           <span class="award-idx">01</span>
           <div class="award-name" data-i18n="awards.a1.name">Dr. Pratap Pandya Playwriting Award 2025</div>
           <div class="award-detail" data-i18n="awards.a1.detail">Amreli District Sahitya Sarjak Parivar — for the play
@@ -1395,12 +1488,19 @@
           <div class="award-name" data-i18n="awards.a5.name">Smita Parekh Award</div>
           <div class="award-detail" data-i18n="awards.a5.detail">For the short story Aparichit</div>
         </li>
-      </ul>
+        </ul>
+      </div>
     </div>
 
     <div class="awards-panel" id="awards-other">
-      <ul class="award-ledger">
-        <li class="award-row">
+      <div class="award-showcase">
+        <div class="award-spotlight">
+          <div class="award-spotlight-mark">✦ &nbsp; 01</div>
+          <h3 class="award-spotlight-title">Vishwakosh Trust One-Act Playwriting Award 2024</h3>
+          <p class="award-spotlight-detail">For the one-act play Taras</p>
+        </div>
+        <ul class="award-ledger">
+          <li class="award-row is-selected">
           <span class="award-idx">01</span>
           <div class="award-name" data-i18n="awards.h1.name">Vishwakosh Trust One-Act Playwriting Award 2024</div>
           <div class="award-detail" data-i18n="awards.h1.detail">For the one-act play Taras</div>
@@ -1426,7 +1526,8 @@
           <div class="award-name" data-i18n="awards.h5.name">Pragati Mitra Mandal, Mumbai Award</div>
           <div class="award-detail" data-i18n="awards.h5.detail">For the short story Pinjar</div>
         </li>
-      </ul>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -1664,6 +1765,7 @@
       en: {
         'nav.about': 'About',
         'nav.works': 'Works',
+        'nav.awards': 'Awards',
         'nav.process': 'Process',
         'nav.contact': 'Contact',
         'hero.name': 'Bhavna<br><em>Hemantkumar</em><br>Vakilna',
@@ -1760,6 +1862,7 @@
       gu: {
         'nav.about': 'પરિચય',
         'nav.works': 'કૃતિઓ',
+        'nav.awards': 'પુરસ્કારો',
         'nav.process': 'પ્રક્રિયા',
         'nav.contact': 'સંપર્ક',
         'hero.name': 'ભાવના<br><em>હેમંતકુમાર</em><br>વકીલના',
@@ -1892,6 +1995,30 @@
         tab.classList.add('is-active');
         const panel = document.getElementById('awards-' + target);
         if (panel) panel.classList.add('is-active');
+      });
+    });
+
+    // ── Award Spotlight interaction
+    document.querySelectorAll('.award-showcase').forEach(showcase => {
+      const mark = showcase.querySelector('.award-spotlight-mark');
+      const title = showcase.querySelector('.award-spotlight-title');
+      const detail = showcase.querySelector('.award-spotlight-detail');
+      const rows = showcase.querySelectorAll('.award-row');
+
+      function selectRow(row) {
+        rows.forEach(r => r.classList.remove('is-selected'));
+        row.classList.add('is-selected');
+        const idx = row.querySelector('.award-idx')?.textContent || '01';
+        const name = row.querySelector('.award-name')?.textContent || '';
+        const desc = row.querySelector('.award-detail')?.textContent || '';
+        if (mark) mark.textContent = '✦ \u00A0 ' + idx;
+        if (title) title.textContent = name;
+        if (detail) detail.textContent = desc;
+      }
+
+      rows.forEach(row => {
+        row.addEventListener('mouseenter', () => selectRow(row));
+        row.addEventListener('click', () => selectRow(row));
       });
     });
   </script>
